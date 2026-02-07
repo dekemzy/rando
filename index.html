@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Kennylicious Cupcake ❤️</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #ffebee; /* Soft pink background */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden; /* Prevents scrolling */
+            text-align: center;
+        }
+
+        h1 {
+            color: #c2185b; /* Dark pink */
+            font-size: 2rem;
+            margin: 10px 20px;
+        }
+
+        /* The "I dare you" text style */
+        .dare-text {
+            color: #d81b60;
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        img {
+            width: 180px; /* Adjust size of the bear */
+            border-radius: 15px;
+            margin-bottom: 10px;
+        }
+
+        .buttons {
+            margin-top: 10px;
+            position: relative;
+            width: 100%;
+            height: 60px; /* Keeps buttons in one area initially */
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        button {
+            font-size: 1.2rem;
+            padding: 10px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s ease;
+            position: relative; /* Default position */
+            z-index: 100;
+        }
+
+        #yesBtn {
+            background-color: #e91e63;
+            color: white;
+            box-shadow: 0 4px 10px rgba(233, 30, 99, 0.4);
+        }
+
+        #noBtn {
+            background-color: white;
+            color: #e91e63;
+            border: 2px solid #e91e63;
+        }
+
+        /* Hidden celebration screen */
+        #celebration {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="question-screen">
+        <img src="https://media.tenor.com/K2Q3r4b5c7EAAAAi/mocha-bear-hearts.gif" alt="Cute bear">
+        
+        <h1>Kenny, will you be my Valentine?</h1>
+        <p class="dare-text">I dare you to say no 😏</p>
+        
+        <div class="buttons">
+            <button id="yesBtn" onclick="sayYes()">YES</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()" ontouchstart="moveButton()">NO</button>
+        </div>
+    </div>
+
+    <div id="celebration">
+        <img src="https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif" alt="Kisses">
+        <h1>YAY! I knew you'd say yes! <br> I love you Kenny! ❤️</h1>
+    </div>
+
+    <script>
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            
+            // Get screen dimensions
+            const maxWidth = window.innerWidth - 100;
+            const maxHeight = window.innerHeight - 100;
+
+            // Generate random position
+            const randomX = Math.floor(Math.random() * maxWidth);
+            const randomY = Math.floor(Math.random() * maxHeight);
+
+            // Apply new position to the NO button
+            noBtn.style.position = 'fixed'; 
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            
+            // Make the YES button grow bigger
+            let currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentSize * 1.2) + 'px';
+            
+            // Optional: Update the text to be more persuasive
+            yesBtn.innerText = "YES PLEASE! 😍";
+        }
+
+        function sayYes() {
+            document.getElementById('question-screen').style.display = 'none';
+            document.getElementById('celebration').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
